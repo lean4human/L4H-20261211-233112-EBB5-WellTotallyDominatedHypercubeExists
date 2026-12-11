@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension may be one, where the paper gives the complete graph on two vertices. The inequality rules out dimension zero.",
+      "clause": "positive-dimension-existence",
+      "conclusion": "The positive existential corresponds to an affirmative answer to the question printed by Kazemi on page ten.",
+      "definitions": "The cube has binary strings of the chosen length. Its graph property compares the sizes of all inclusion-minimal total dominating sets.",
+      "dependencies": "Section Two gives the cube and total domination. The paragraph immediately before Question Six point One defines the graph property.",
+      "hypotheses": "The dimension must be at least one, consistent with the paper starting its recursive definition at the one-dimensional cube.",
+      "nonvacuity": "Each vertex in a positive-dimensional cube has a neighbor obtained by changing one coordinate. Its full vertex set totally dominates.",
+      "quantifiers": "The existential quantifier selects one natural number as dimension. All vertex sets in the comparison belong to its cube.",
+      "scope_and_credit": "Adel P. Kazemi posed the existence question. The fixed Trureturing classification supplies an affirmative witness in dimension one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical strings have zero differing coordinates. Distinct strings in dimension one differ at the only coordinate.",
+      "clause": "cube-vertices-and-adjacency",
+      "conclusion": "The filtered coordinate set has cardinality one exactly when the vertices are adjacent as in Section Two.",
+      "definitions": "A vertex is a Boolean-valued function on the finite coordinate type. Filtering all indices for unequal values gives the set of differences.",
+      "dependencies": "The dimension, binary-string vertex set and edge relation come from Section Two. Lean uses the finite coordinate universe and its cardinality.",
+      "hypotheses": "The ambient dimension is positive, and both arguments are binary strings of that dimension.",
+      "nonvacuity": "A positive dimension supplies a coordinate. Flipping the Boolean value at that coordinate produces a neighbor for every vertex.",
+      "quantifiers": "At fixed dimension the adjacency expression compares all coordinates of two vertices in the same cube.",
+      "scope_and_credit": "The cube is the graph family in Kazemi’s question. The upstream definition uses the equivalent condition that Hamming distance is one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex is never adjacent to itself because its difference set is empty. An empty selected set cannot supply a neighbor.",
+      "clause": "total-domination",
+      "conclusion": "The universal neighbor condition matches the definition of a total dominating set on page two.",
+      "definitions": "The Lean predicate requires membership in the selected finite set and precisely one differing coordinate for the witness neighbor.",
+      "dependencies": "The condition uses the cube adjacency and the open-neighbor definition of a total dominating set in Section Two.",
+      "hypotheses": "The selected set belongs to a positive-dimensional cube. Every such cube satisfies the paper’s no-isolated-vertex condition.",
+      "nonvacuity": "The full vertex set supplies a neighbor to each vertex in positive dimension by changing one coordinate.",
+      "quantifiers": "Every vertex, including every member of the selected set, must have a witness neighbor in that set.",
+      "scope_and_credit": "Kazemi gives the definition in Section Two. The upstream total-domination predicate uses the same quantifier order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The selected set satisfies the equality when compared with itself. Any proper total dominating subset makes the predicate fail.",
+      "clause": "inclusion-minimal-total-domination",
+      "conclusion": "Every total dominating subset must equal the selected set, which excludes all proper total dominating subsets.",
+      "definitions": "The Lean predicate conjoins total domination by the selected set with equality to every total dominating subset of it.",
+      "dependencies": "This clause uses the preceding domination predicate and the minimality of total dominating sets in Section Six on page ten.",
+      "hypotheses": "The selected set must itself totally dominate. Each subset under comparison must be contained in it and totally dominate.",
+      "nonvacuity": "The family of total dominating sets is finite and contains the full vertex set, so an inclusion-minimal member exists.",
+      "quantifiers": "For a fixed selected set, the universal quantifier tests every vertex subset contained in it.",
+      "scope_and_credit": "The containment condition expresses the minimality in Kazemi’s graph definition. The upstream minimality predicate has the same statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same set can appear on both sides, giving reflexive equality. The comparison also applies to every pair of distinct eligible sets.",
+      "clause": "equal-cardinalities",
+      "conclusion": "The equality of cardinalities expresses that every pair of inclusion-minimal total dominating sets in that cube has the same size.",
+      "definitions": "The preceding predicates determine the vertex sets appearing in the comparison. Finset cardinality counts the vertices of each set.",
+      "dependencies": "The comparison comes from the definition immediately before Question Six point One and uses both local Lean domination predicates.",
+      "hypotheses": "Both vertex sets must be inclusion-minimal total dominating sets of the same positive-dimensional cube.",
+      "nonvacuity": "An inclusion-minimal total dominating set exists because the cube is finite and its whole vertex set totally dominates.",
+      "quantifiers": "Any two vertex subsets of the chosen cube are compared whenever both satisfy inclusion-minimal total domination.",
+      "scope_and_credit": "Kazemi posed the existence question using this graph property. The fixed Trureturing classification implies the property at dimension one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7ae48ccd134807e72fc30db49166a57db409d2f52bc76f46feaa8084ca7122d",
+  "repository": "lean4human/L4H-20261211-233112-EBB5-WellTotallyDominatedHypercubeExists",
+  "reviewer_operation": "site-review-5jdN45yjpT0pkPDU7C3QxKkc8icI0VF3Vp-WkWECXFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kazemi’s complete Question Six point One is the existence question quoted in the frozen manuscript. Section Two starts the cube family at dimension one, defines its vertices and adjacency, and requires a neighbor in the set for every vertex. Section Six defines well-total domination through equal sizes of all minimal total dominating sets. The five audit clauses account for the existential dimension, vertex and edge conditions, domination, inclusion minimality and pairwise equality of cardinalities. The adjacent conjecture asks for a different coloring invariant.",
+  "source_digest": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f",
+  "target_id": "proposition"
+}
