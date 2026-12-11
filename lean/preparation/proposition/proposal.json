@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "> Question 6.1. Is there any well-totally-dominated hypercube?\n\nDoes there exist a positive integer $d$ for which $Q_d$ is well-totally-dominated?",
+      "id": "positive-dimension-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ d : ℕ,\n    let totalDominates (S : Finset (Fin d → Bool)) : Prop :=\n      ∀ v : Fin d → Bool,\n        ∃ w ∈ S, ((Finset.univ : Finset (Fin d)).filter fun i => v i ≠ w i).card = 1\n    let minimalTotalDominates (S : Finset (Fin d → Bool)) : Prop :=\n      totalDominates S ∧ ∀ T ⊆ S, totalDominates T → T = S\n    1 ≤ d ∧\n      ∀ S T, minimalTotalDominates S → minimalTotalDominates T → S.card = T.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d \\ge 1$, the vertices of $Q_d$ are the binary strings in $\\{0,1\\}^d$. Two vertices are adjacent exactly when they differ in one coordinate.",
+      "id": "cube-vertices-and-adjacency",
+      "lean_fragment": "∀ v : Fin d → Bool,\n        ∃ w ∈ S, ((Finset.univ : Finset (Fin d)).filter fun i => v i ≠ w i).card = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is total dominating if every vertex, including each vertex of $S$, has a neighbor in $S$.",
+      "id": "total-domination",
+      "lean_fragment": "let totalDominates (S : Finset (Fin d → Bool)) : Prop :=\n      ∀ v : Fin d → Bool,\n        ∃ w ∈ S, ((Finset.univ : Finset (Fin d)).filter fun i => v i ≠ w i).card = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $S$ is inclusion-minimal total dominating if it is total dominating and no proper subset of it is total dominating.",
+      "id": "inclusion-minimal-total-domination",
+      "lean_fragment": "let minimalTotalDominates (S : Finset (Fin d → Bool)) : Prop :=\n      totalDominates S ∧ ∀ T ⊆ S, totalDominates T → T = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is well-totally-dominated if all inclusion-minimal total dominating sets have the same cardinality.",
+      "id": "equal-cardinalities",
+      "lean_fragment": "∀ S T, minimalTotalDominates S → minimalTotalDominates T → S.card = T.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0cbd3cfef69a8efdbfd5483c9b42044e055c9fbd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for a positive cube dimension in which every pair of inclusion-minimal total dominating sets has equal cardinality.",
+      "credit": "Adel P. Kazemi posed Question Six point One. The cited Trureturing classification answers it affirmatively by supplying the one-dimensional cube as a witness.",
+      "motivation": "The size of a total dominating set can depend on which vertices are selected. Kazemi asks whether a positive-dimensional cube exists in which all inclusion-minimal total dominating sets have the same size.",
+      "statement": "> Question 6.1. Is there any well-totally-dominated hypercube?\n\nDoes there exist a positive integer $d$ for which $Q_d$ is well-totally-dominated?",
+      "title": "Does a well-totally-dominated hypercube exist?"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求存在一个正的超立方体维数，使得该超立方体中任意两个按包含关系极小的全支配集的基数相等。",
+      "credit": "Adel P. Kazemi 在论文中提出问题六点一。所引的 Trureturing 分类定理在一维情形给出肯定答案所需的见证。",
+      "motivation": "不同的选点方式会影响全支配集的大小。Kazemi 问是否存在一个正维超立方体，其中所有按包含关系极小的全支配集都有相同的基数。",
+      "statement": "> 问题 6.1. 是否存在良全支配的超立方体？\n\n是否存在正整数 $d$，使得 $Q_d$ 是良全支配图？",
+      "title": "是否存在良全支配的超立方体？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233112-EBB5-WellTotallyDominatedHypercubeExists",
+  "review_scope": {
+    "boundary_cases": "The paper identifies the one-dimensional cube with the complete graph on two vertices. The positive-dimension requirement excludes the isolated zero-dimensional cube.",
+    "correspondence": {
+      "conclusion": "There exists a positive dimension in which any two inclusion-minimal total dominating sets have the same number of vertices.",
+      "correspondence": "The Lean existential chooses a dimension. Its local predicates express the all-vertices neighbor condition and containment minimality. Its universal comparison expresses equal cardinality.",
+      "definitions": "Section Two defines the cube and total domination. Section Six defines the graph property by the common size of its inclusion-minimal total dominating sets.",
+      "hypotheses": "The dimension is a positive natural number. The vertices are binary strings and adjacent vertices differ in exactly one coordinate.",
+      "reviewer": "site-review-5jdN45yjpT0pkPDU7C3QxKkc8icI0VF3Vp-WkWECXFk",
+      "scope": "The frozen proposition covers Kazemi’s existence question in full. The dimension classification supplies a witness in dimension one. The same-page conjecture concerns the total dominator chromatic number.",
+      "source_statement": "Question Six point One on page ten asks whether any well-totally-dominated hypercube exists. The frozen English manuscript quotes the published question verbatim."
+    },
+    "dependencies": "The target uses Mathlib finite sets and their cardinalities. The mathematical definitions come from Sections Two and Six. The later solution uses the cited fixed upstream Lean theorem.",
+    "domains": "Vertices are Boolean strings indexed by a finite type of coordinates. Every vertex subset of the cube can be represented as a finite set.",
+    "nonvacuity": "At positive dimension a coordinate can be flipped to obtain a neighbor at every vertex. The full vertex set totally dominates, so the finite family of total dominating sets has an inclusion-minimal member.",
+    "preparer": "site-publication-0cbd3cfef69a8efdbfd5483c9b42044e055c9fbd",
+    "reviewer": "site-review-5jdN45yjpT0pkPDU7C3QxKkc8icI0VF3Vp-WkWECXFk",
+    "source_sha256": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f",
+    "target_digest": "8cbcb6cb73017bf543507bea587ae6988eed9ae2ae61351aad2ff3e97e4c45fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adel P. Kazemi"
+    ],
+    "locator": "Question Six point One, Section Six, page ten. Definitions in Section Two, page two.",
+    "path": "README.md",
+    "prior_credit": "Adel P. Kazemi posed the existence question. The Trureturing formalization proves a dimension classification that supplies the one-dimensional cube as a witness.",
+    "revision": "0cbd3cfef69a8efdbfd5483c9b42044e055c9fbd",
+    "sha256": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f"
+  },
+  "source_digest": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f",
+  "sources": {
+    "README.md": {
+      "sha256": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ d : ℕ,\n    let totalDominates (S : Finset (Fin d → Bool)) : Prop :=\n      ∀ v : Fin d → Bool,\n        ∃ w ∈ S, ((Finset.univ : Finset (Fin d)).filter fun i => v i ≠ w i).card = 1\n    let minimalTotalDominates (S : Finset (Fin d → Bool)) : Prop :=\n      totalDominates S ∧ ∀ T ⊆ S, totalDominates T → T = S\n    1 ≤ d ∧\n      ∀ S T, minimalTotalDominates S → minimalTotalDominates T → S.card = T.card\n",
+    "state": "preparing",
+    "target_digest": "8cbcb6cb73017bf543507bea587ae6988eed9ae2ae61351aad2ff3e97e4c45fe"
+  },
+  "target_id": "proposition"
+}
