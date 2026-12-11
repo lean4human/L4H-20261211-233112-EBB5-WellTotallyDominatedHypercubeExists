@@ -24,6 +24,30 @@
           "value": "本题询问是否至少有一个正维超立方体，其所有按包含关系极小的全支配集的基数都相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper identifies the one-dimensional cube with the complete graph on two vertices. The positive-dimension requirement excludes the isolated zero-dimensional cube.",
+        "correspondence": {
+          "conclusion": "There exists a positive dimension in which any two inclusion-minimal total dominating sets have the same number of vertices.",
+          "correspondence": "The Lean existential chooses a dimension. Its local predicates express the all-vertices neighbor condition and containment minimality. Its universal comparison expresses equal cardinality.",
+          "definitions": "Section Two defines the cube and total domination. Section Six defines the graph property by the common size of its inclusion-minimal total dominating sets.",
+          "hypotheses": "The dimension is a positive natural number. The vertices are binary strings and adjacent vertices differ in exactly one coordinate.",
+          "reviewer": "site-review-5jdN45yjpT0pkPDU7C3QxKkc8icI0VF3Vp-WkWECXFk",
+          "scope": "The frozen proposition covers Kazemi’s existence question in full. The dimension classification supplies a witness in dimension one. The same-page conjecture concerns the total dominator chromatic number.",
+          "source_statement": "Question Six point One on page ten asks whether any well-totally-dominated hypercube exists. The frozen English manuscript quotes the published question verbatim."
+        },
+        "dependencies": "The target uses Mathlib finite sets and their cardinalities. The mathematical definitions come from Sections Two and Six. The later solution uses the cited fixed upstream Lean theorem.",
+        "domains": "Vertices are Boolean strings indexed by a finite type of coordinates. Every vertex subset of the cube can be represented as a finite set.",
+        "evidence": {
+          "audit_sha256": "f2ceb4d6a3977becb65b157caa07e327b8819addc8c7b0f578a5f9a480f0ad1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7ae48ccd134807e72fc30db49166a57db409d2f52bc76f46feaa8084ca7122d"
+        },
+        "nonvacuity": "At positive dimension a coordinate can be flipped to obtain a neighbor at every vertex. The full vertex set totally dominates, so the finite family of total dominating sets has an inclusion-minimal member.",
+        "preparer": "site-publication-0cbd3cfef69a8efdbfd5483c9b42044e055c9fbd",
+        "reviewer": "site-review-5jdN45yjpT0pkPDU7C3QxKkc8icI0VF3Vp-WkWECXFk",
+        "source_sha256": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f",
+        "target_digest": "8cbcb6cb73017bf543507bea587ae6988eed9ae2ae61351aad2ff3e97e4c45fe"
+      },
       "source": {
         "authors": [
           "Adel P. Kazemi"
@@ -34,7 +58,7 @@
         "revision": "0cbd3cfef69a8efdbfd5483c9b42044e055c9fbd",
         "sha256": "52f4b4d8a889d05b695fbf2a843525becb99969c2d20278ec532fe52737d421f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8cbcb6cb73017bf543507bea587ae6988eed9ae2ae61351aad2ff3e97e4c45fe"
     }
   }
